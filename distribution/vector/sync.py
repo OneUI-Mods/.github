@@ -51,11 +51,13 @@ def sha256(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def inspect_apk(path, module, tools):
+def inspect_apk(path, module, tools, prerelease):
     badging = command(str(tools / 'aapt2'), 'dump', 'badging', str(path))
     package = re.search(
         r"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'", badging, re.M
     )
+    if package and prerelease and package[1] == module.get('previousPackage'):
+        return None
     if not package or package[1] != module['package']:
         raise ValueError('APK package does not match the catalog')
     version = f"{package[2]}-{package[3].replace(' ', '_')}"
@@ -155,7 +157,11 @@ def sync(module, tools, publish):
             continue
         with tempfile.TemporaryDirectory() as temp:
             path, digest = download(assets[0], repo, source, Path(temp))
-            version, name = inspect_apk(path, module, tools)
+            inspected = inspect_apk(path, module, tools, prerelease)
+            if inspected is None:
+                print(f'{package}: {source["tag_name"]} uses the previous package')
+                continue
+            version, name = inspected
             code = int(version.split('-', 1)[0])
             if not prerelease:
                 stable_code = code

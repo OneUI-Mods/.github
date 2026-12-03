@@ -128,6 +128,15 @@
     ]
   },
   {
+    "package": "dev.ryuya.simejiclean",
+    "source": "OneUI-Mods/simeji-clean",
+    "title": "Simeji Clean",
+    "certificates": [
+      "67db8e3df1bc1e0be42e3f78958688a32c8444d23c817974dbb84016f0700329"
+    ],
+    "previousPackage": "net.ryuya_dev.simejiclean"
+  },
+  {
     "package": "dev.ryuya.sleepstore",
     "source": "OneUI-Mods/SleepStore",
     "title": "SleepStore",
@@ -141,14 +150,6 @@
     "title": "Vector Broadcast Guard",
     "certificates": [
       "c4792c19a908798ad2652752b1b59a300454b7655de223db9edb025cd4051cd9"
-    ]
-  },
-  {
-    "package": "net.ryuya_dev.simejiclean",
-    "source": "OneUI-Mods/simeji-clean",
-    "title": "Simeji Clean",
-    "certificates": [
-      "67db8e3df1bc1e0be42e3f78958688a32c8444d23c817974dbb84016f0700329"
     ]
   }
 ]
