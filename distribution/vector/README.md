@@ -17,6 +17,10 @@ Vectorは [Xposed Module Repository](https://modules.lsposed.org/) からモジ�
 
 公開リポジトリの定期実行は60日間リポジトリでの活動がないとGitHubにより停止されます。その場合は登録先のActionsから **Enable workflow** を選んで再開します。[GitHub Actionsのスケジュール仕様](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 
+## macOSからの定期同期
+
+掲載先のGitHub Actionsで実行できない場合は、掲載先への書き込み権限を持つGitHub CLIでログインしたMacから同期できます。Python 3.11以降、JDK 21、Android SDK Build Tools 36.1.0を用意し、このディレクトリで `sh install-macos-sync.sh` を実行します。ログイン中のMacで15分ごとに全モジュールを確認し、実行結果は `~/Library/Logs/OneUI-Mods/Vector-Sync.log` に記録します。
+
 ## ローカルでの照合
 
 GitHub CLIのログインとAndroid SDK Build Tools 36.1.0が必要です。APKの取得と検証だけ行います。
