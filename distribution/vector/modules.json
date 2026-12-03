@@ -5,7 +5,8 @@
     "title": "Accessibility Keeper",
     "certificates": [
       "03142ba0c66ad51d050263897f25a39aa68f1783e7138c2c724fb377f670cd2d"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.accessibilitykeeper"
   },
   {
     "package": "net.ryuya_dev.appbatterytools",
@@ -13,7 +14,8 @@
     "title": "App Battery Tools",
     "certificates": [
       "075d75e7a93f2e185e1000566e8bb14947c0d1c96b1a8b0418b0b709a92d18e3"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.appbatterytools"
   },
   {
     "package": "net.ryuya_dev.darkapps",
@@ -21,7 +23,8 @@
     "title": "Dark App Tools",
     "certificates": [
       "c2020a1338f2504d893b368edfb77b0ab76cedeb8016df42876439a1cc92acd6"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.darkapps"
   },
   {
     "package": "net.ryuya_dev.galaxybar",
@@ -29,7 +32,8 @@
     "title": "Galaxy Adaptive Bar",
     "certificates": [
       "aaecd6957a8e72d09462e04204b04b23c4f3bd3d9534fc62c4eb2ba29596265d"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.galaxybar"
   },
   {
     "package": "net.ryuya_dev.galaxycamera",
@@ -37,7 +41,8 @@
     "title": "Galaxy Camera Tools",
     "certificates": [
       "c46e5158643284a8eb345958b4bf72d09c30c2a5a3819c05b5f7b53c31d263ad"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.galaxycamera"
   },
   {
     "package": "net.ryuya_dev.galaxycapture",
@@ -45,7 +50,8 @@
     "title": "Galaxy Capture Tools",
     "certificates": [
       "3c18719ba633ed0e891d8dca62053c849986156fd10410bd5f0115113ffa6075"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.galaxycapture"
   },
   {
     "package": "net.ryuya_dev.galaxydownmixervector",
@@ -53,7 +59,8 @@
     "title": "Galaxy Downmixer",
     "certificates": [
       "07bb58392fa5680b6294ab90f49042230b6b1944cd1b7ceb0aada503ec7c92dd"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.galaxydownmixervector"
   },
   {
     "package": "net.ryuya_dev.galaxygamemonitor",
@@ -61,7 +68,8 @@
     "title": "Galaxy Game Monitor",
     "certificates": [
       "e045b00c5fd69f0bd6b2f8cd7a044a2952c32ea063b081c6702f5972c774efd9"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.galaxygamemonitor"
   },
   {
     "package": "net.ryuya_dev.galaxyglass",
@@ -69,7 +77,8 @@
     "title": "Galaxy Glass Tools",
     "certificates": [
       "e19cfbca86a4988919d8eb58a9655518a126f3d2d96f03cf96285438364bad7e"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.galaxyglass"
   },
   {
     "package": "net.ryuya_dev.galaxyreload",
@@ -77,7 +86,8 @@
     "title": "Galaxy Reload",
     "certificates": [
       "52a22de1aed8b3c3d34c02f8fe0f0206eaee25081def64d8182ca5930cbf85fb"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.galaxyreload"
   },
   {
     "package": "net.ryuya_dev.galaxyservicepanel",
@@ -85,7 +95,8 @@
     "title": "Galaxy Service Panel",
     "certificates": [
       "4cda6775c402ba4cbc2591ffb3490b825d53a0aa7fafd98d67e85b337e8df0b0"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.galaxyservicepanel"
   },
   {
     "package": "net.ryuya_dev.galaxysettingstools",
@@ -93,7 +104,8 @@
     "title": "Galaxy Settings Tools",
     "certificates": [
       "1e9dd461e62d8b712789de2a8467d28d75dc6ee1feb1a5d01a6b0dfffa47ee26"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.galaxysettingstools"
   },
   {
     "package": "net.ryuya_dev.homepodbridge",
@@ -101,7 +113,8 @@
     "title": "HomePod Bridge",
     "certificates": [
       "90890d1b2de09cdfd17b2b20c7a6b069a9559f7bad345c17c6d969d336599b8c"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.homepodbridge"
   },
   {
     "package": "net.ryuya_dev.installoptimization",
@@ -109,7 +122,8 @@
     "title": "DexPilot",
     "certificates": [
       "fb3e5ce97401ddba8bcfa3a7bc5bace5be34d11252b906838c61b82c30b8bba3"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.installoptimization"
   },
   {
     "package": "net.ryuya_dev.legacygametools",
@@ -117,7 +131,8 @@
     "title": "Legacy Game Tools",
     "certificates": [
       "f3a3227d5836f3906b033b82e894b493f82b779fda1d3972b30ebfd7e2cff3f0"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.legacygametools"
   },
   {
     "package": "net.ryuya_dev.oneuihometweaks",
@@ -125,7 +140,8 @@
     "title": "One UI Home Tweaks",
     "certificates": [
       "7938e1850451b95c45c8f138a768c9da7c5d9db7fb61a883ac8dc724077ddb03"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.oneuihometweaks"
   },
   {
     "package": "net.ryuya_dev.packageinstallercompat",
@@ -133,7 +149,8 @@
     "title": "Package Installer Compatibility",
     "certificates": [
       "2e055d8ff93ef42bb8719e230044aa97aaa1c0cd28214ed148f4d48b142962ed"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.packageinstallercompat"
   },
   {
     "package": "net.ryuya_dev.simejiclean",
@@ -142,7 +159,7 @@
     "certificates": [
       "67db8e3df1bc1e0be42e3f78958688a32c8444d23c817974dbb84016f0700329"
     ],
-    "previousPackage": "net.ryuya_dev.simejiclean"
+    "previousPackage": "dev.ryuya.simejiclean"
   },
   {
     "package": "net.ryuya_dev.sleepstore",
@@ -150,7 +167,8 @@
     "title": "SleepStore",
     "certificates": [
       "9d1f5a2cea5340c434682221e355cbfc92f8a97cdf6994f782ff6d96660a90b6"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.sleepstore"
   },
   {
     "package": "net.ryuya_dev.vectorbroadcastguard",
@@ -158,7 +176,8 @@
     "title": "Vector Broadcast Guard",
     "certificates": [
       "c4792c19a908798ad2652752b1b59a300454b7655de223db9edb025cd4051cd9"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.vectorbroadcastguard"
   },
   {
     "package": "net.ryuya_dev.profiletools",
@@ -166,7 +185,8 @@
     "title": "Profile Tools",
     "certificates": [
       "b7677fe96887f0e63033f85a310a2000da3c92103cab14c8f8c95f19d3358d5c"
-    ]
+    ],
+    "previousPackage": "dev.ryuya.profiletools"
   },
   {
     "package": "net.ryuya_dev.speakersoundtools",
@@ -174,6 +194,15 @@
     "title": "Speaker Sound Tools",
     "certificates": [
       "9b6df41776b814bfc9cfac7d0fbc35b485ddadfe52580856afec7ba3e94778ee"
+    ],
+    "previousPackage": "dev.ryuya.speakersoundtools"
+  },
+  {
+    "package": "net.ryuya_dev.galleryonedrive",
+    "source": "OneUI-Mods/OneDriveGalleryBridge",
+    "title": "OneDrive Gallery Bridge",
+    "certificates": [
+      "77417775a457a8153b940489ef36be228d06c03226b8d4c478ef546ec6731ef7"
     ]
   }
 ]

@@ -20,9 +20,11 @@ jobs:
           persist-credentials: false
           sparse-checkout: distribution/vector
       - name: Install Android build tools
-        run: sdkmanager 'build-tools;36.1.0'
+        run: |
+          if [ ! -x "$ANDROID_HOME/build-tools/36.1.0/apksigner" ]; then
+            sdkmanager 'build-tools;36.1.0'
+          fi
       - name: Mirror signed release
         env:
           GH_TOKEN: ${{ github.token }}
-          MODULE: ${{ github.event.repository.name }}
-        run: python3 distribution/vector/sync.py --module "$MODULE" --publish
+        run: python3 distribution/vector/sync.py --module "${GITHUB_REPOSITORY##*/}" --publish

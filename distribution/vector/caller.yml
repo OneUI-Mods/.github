@@ -2,7 +2,7 @@ name: Sync Vector releases
 
 on:
   schedule:
-    - cron: '37 */2 * * *'
+    - cron: '17,47 * * * *'
   workflow_dispatch:
 
 concurrency:
