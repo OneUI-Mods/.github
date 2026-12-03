@@ -1,0 +1,154 @@
+[
+  {
+    "package": "dev.ryuya.accessibilitykeeper",
+    "source": "OneUI-Mods/accessibility-keeper",
+    "title": "Accessibility Keeper",
+    "certificates": [
+      "03142ba0c66ad51d050263897f25a39aa68f1783e7138c2c724fb377f670cd2d"
+    ]
+  },
+  {
+    "package": "dev.ryuya.appbatterytools",
+    "source": "OneUI-Mods/app-battery-tools",
+    "title": "App Battery Tools",
+    "certificates": [
+      "075d75e7a93f2e185e1000566e8bb14947c0d1c96b1a8b0418b0b709a92d18e3"
+    ]
+  },
+  {
+    "package": "dev.ryuya.darkapps",
+    "source": "Android-Mods-Tools/DarkAppTools",
+    "title": "Dark App Tools",
+    "certificates": [
+      "c2020a1338f2504d893b368edfb77b0ab76cedeb8016df42876439a1cc92acd6"
+    ]
+  },
+  {
+    "package": "dev.ryuya.galaxybar",
+    "source": "OneUI-Mods/galaxy-adaptive-statusbar",
+    "title": "Galaxy Adaptive Bar",
+    "certificates": [
+      "aaecd6957a8e72d09462e04204b04b23c4f3bd3d9534fc62c4eb2ba29596265d"
+    ]
+  },
+  {
+    "package": "dev.ryuya.galaxycamera",
+    "source": "OneUI-Mods/GalaxyCameraTools",
+    "title": "Galaxy Camera Tools",
+    "certificates": [
+      "c46e5158643284a8eb345958b4bf72d09c30c2a5a3819c05b5f7b53c31d263ad"
+    ]
+  },
+  {
+    "package": "dev.ryuya.galaxycapture",
+    "source": "OneUI-Mods/GalaxyCaptureTools",
+    "title": "Galaxy Capture Tools",
+    "certificates": [
+      "3c18719ba633ed0e891d8dca62053c849986156fd10410bd5f0115113ffa6075"
+    ]
+  },
+  {
+    "package": "dev.ryuya.galaxydownmixervector",
+    "source": "OneUI-Mods/GalaxyDownmixer",
+    "title": "Galaxy Downmixer",
+    "certificates": [
+      "07bb58392fa5680b6294ab90f49042230b6b1944cd1b7ceb0aada503ec7c92dd"
+    ]
+  },
+  {
+    "package": "dev.ryuya.galaxygamemonitor",
+    "source": "OneUI-Mods/GalaxyGameMonitor",
+    "title": "Galaxy Game Monitor",
+    "certificates": [
+      "e045b00c5fd69f0bd6b2f8cd7a044a2952c32ea063b081c6702f5972c774efd9"
+    ]
+  },
+  {
+    "package": "dev.ryuya.galaxyglass",
+    "source": "OneUI-Mods/GalaxyGlassTools",
+    "title": "Galaxy Glass Tools",
+    "certificates": [
+      "e19cfbca86a4988919d8eb58a9655518a126f3d2d96f03cf96285438364bad7e"
+    ]
+  },
+  {
+    "package": "dev.ryuya.galaxyreload",
+    "source": "OneUI-Mods/galaxy-reload",
+    "title": "Galaxy Reload",
+    "certificates": [
+      "52a22de1aed8b3c3d34c02f8fe0f0206eaee25081def64d8182ca5930cbf85fb"
+    ]
+  },
+  {
+    "package": "dev.ryuya.galaxyservicepanel",
+    "source": "OneUI-Mods/galaxy-service-panel",
+    "title": "Galaxy Service Panel",
+    "certificates": [
+      "4cda6775c402ba4cbc2591ffb3490b825d53a0aa7fafd98d67e85b337e8df0b0"
+    ]
+  },
+  {
+    "package": "dev.ryuya.galaxysettingstools",
+    "source": "OneUI-Mods/GalaxySettingsTools",
+    "title": "Galaxy Settings Tools",
+    "certificates": [
+      "1e9dd461e62d8b712789de2a8467d28d75dc6ee1feb1a5d01a6b0dfffa47ee26"
+    ]
+  },
+  {
+    "package": "dev.ryuya.homepodbridge",
+    "source": "OneUI-Mods/HomePodBridge",
+    "title": "HomePod Bridge",
+    "certificates": [
+      "90890d1b2de09cdfd17b2b20c7a6b069a9559f7bad345c17c6d969d336599b8c"
+    ]
+  },
+  {
+    "package": "dev.ryuya.installoptimization",
+    "source": "OneUI-Mods/DexPilot",
+    "title": "DexPilot",
+    "certificates": [
+      "fb3e5ce97401ddba8bcfa3a7bc5bace5be34d11252b906838c61b82c30b8bba3"
+    ]
+  },
+  {
+    "package": "dev.ryuya.legacygametools",
+    "source": "Android-Mods-Tools/legacy-game-tools",
+    "title": "Legacy Game Tools",
+    "certificates": [
+      "f3a3227d5836f3906b033b82e894b493f82b779fda1d3972b30ebfd7e2cff3f0"
+    ]
+  },
+  {
+    "package": "dev.ryuya.oneuihometweaks",
+    "source": "OneUI-Mods/OneUIHomeTweaks",
+    "title": "One UI Home Tweaks",
+    "certificates": [
+      "7938e1850451b95c45c8f138a768c9da7c5d9db7fb61a883ac8dc724077ddb03"
+    ]
+  },
+  {
+    "package": "dev.ryuya.sleepstore",
+    "source": "OneUI-Mods/SleepStore",
+    "title": "SleepStore",
+    "certificates": [
+      "9d1f5a2cea5340c434682221e355cbfc92f8a97cdf6994f782ff6d96660a90b6"
+    ]
+  },
+  {
+    "package": "dev.ryuya.vectorbroadcastguard",
+    "source": "OneUI-Mods/VectorBroadcastGuard",
+    "title": "Vector Broadcast Guard",
+    "certificates": [
+      "c4792c19a908798ad2652752b1b59a300454b7655de223db9edb025cd4051cd9"
+    ]
+  },
+  {
+    "package": "net.ryuya_dev.simejiclean",
+    "source": "OneUI-Mods/simeji-clean",
+    "title": "Simeji Clean",
+    "certificates": [
+      "67db8e3df1bc1e0be42e3f78958688a32c8444d23c817974dbb84016f0700329"
+    ]
+  }
+]

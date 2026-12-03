@@ -1,0 +1,17 @@
+name: Sync Vector releases
+
+on:
+  schedule:
+    - cron: '37 */2 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: vector-release-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    uses: OneUI-Mods/.github/.github/workflows/vector-sync.yml@main

@@ -1,0 +1,28 @@
+name: Mirror a Vector module release
+
+on:
+  workflow_call:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.repository_owner == 'Xposed-Modules-Repo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - name: Check out the OneUI Mods distribution tools
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: OneUI-Mods/.github
+          ref: main
+          persist-credentials: false
+          sparse-checkout: distribution/vector
+      - name: Install Android build tools
+        run: sdkmanager 'build-tools;36.1.0'
+      - name: Mirror signed release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODULE: ${{ github.event.repository.name }}
+        run: python3 distribution/vector/sync.py --module "$MODULE" --publish
