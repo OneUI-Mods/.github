@@ -2,7 +2,6 @@
 """Mirror signed GitHub release APKs into the repository indexed by Vector."""
 
 import argparse
-from datetime import datetime
 import hashlib
 import json
 import os
@@ -133,7 +132,7 @@ def publish_release(repo, version, name, source, path, digest, mirrors):
                name=name, body=body, make_latest='false' if source['prerelease'] else 'true')
 
 
-def sync(module, tools, publish, skipped=None):
+def sync(module, tools, publish):
     repo = module['source']
     package = module['package']
     destination = f'Xposed-Modules-Repo/{package}'
@@ -150,17 +149,6 @@ def sync(module, tools, publish, skipped=None):
         assets = apk_assets(source)
         if len(assets) != 1:
             raise ValueError(f'{repo} {source["tag_name"]} has {len(assets)} APKs')
-        asset_digest = assets[0].get('digest')
-        if prerelease and skipped is not None and asset_digest:
-            cached = skipped.get(package, {})
-            old_package = cached.get('previousPackage')
-            old_code = cached.get('versionCode')
-            if cached.get('digest') == asset_digest and (
-                (old_package and old_package == module.get('previousPackage'))
-                or (isinstance(old_code, int) and old_code <= stable_code)
-            ):
-                print(f'{package}: {source["tag_name"]} was already checked and skipped')
-                continue
         if existing := find_mirrored(mirrors, assets[0], source):
             version_code = int(existing['tag_name'].split('-', 1)[0])
             if not prerelease:
@@ -171,8 +159,6 @@ def sync(module, tools, publish, skipped=None):
             path, digest = download(assets[0], repo, source, Path(temp))
             inspected = inspect_apk(path, module, tools, prerelease)
             if inspected is None:
-                if skipped is not None:
-                    skipped[package] = {'digest': digest, 'previousPackage': module['previousPackage']}
                 print(f'{package}: {source["tag_name"]} uses the previous package')
                 continue
             version, name = inspected
@@ -180,8 +166,6 @@ def sync(module, tools, publish, skipped=None):
             if not prerelease:
                 stable_code = code
             elif code <= stable_code:
-                if skipped is not None:
-                    skipped[package] = {'digest': digest, 'versionCode': code}
                 print(f'{package} {version}: prerelease is superseded by stable {stable_code}')
                 continue
             if publish:
@@ -191,47 +175,20 @@ def sync(module, tools, publish, skipped=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    selection = parser.add_mutually_exclusive_group(required=True)
-    selection.add_argument('--module', action='append')
-    selection.add_argument('--all', action='store_true', help='Sync the entire module catalog')
+    parser.add_argument('--module', action='append', required=True)
     default_tools = Path(os.environ.get('ANDROID_HOME', '.')) / 'build-tools' / '36.1.0'
     parser.add_argument('--build-tools', type=Path, default=default_tools)
     parser.add_argument('--publish', action='store_true', help='Write to the Xposed module repository')
-    parser.add_argument('--skip-cache', type=Path, help='Save verified prereleases excluded from --all')
     options = parser.parse_args()
     modules = {module['package']: module for module in json.loads(
         (DIRECTORY / 'modules.json').read_text(encoding='utf-8')
     )}
-    if not options.all and options.publish and len(options.module) != 1:
-        parser.error('--publish takes one --module or --all')
-    packages = list(modules) if options.all else options.module
-    if missing := set(packages) - modules.keys():
+    if options.publish and len(options.module) != 1:
+        parser.error('--publish takes exactly one module')
+    if missing := set(options.module) - modules.keys():
         parser.error(f'modules missing from catalog: {", ".join(sorted(missing))}')
-    if not options.all:
-        for package in packages:
-            sync(modules[package], options.build_tools, options.publish)
-        return
-
-    skipped = {}
-    if options.skip_cache and options.skip_cache.is_file():
-        skipped = json.loads(options.skip_cache.read_text(encoding='utf-8'))
-    print(f'Vector sync started: {datetime.now().astimezone().isoformat(timespec="seconds")}',
-          flush=True)
-    failed = []
-    for package in packages:
-        try:
-            sync(modules[package], options.build_tools, options.publish, skipped)
-        except (OSError, ValueError, subprocess.SubprocessError) as error:
-            failed.append(package)
-            print(f'{package}: {error}', flush=True)
-    if options.skip_cache:
-        with tempfile.NamedTemporaryFile(mode='w', dir=options.skip_cache.parent,
-                                         encoding='utf-8', delete=False) as state:
-            json.dump(skipped, state)
-        os.replace(state.name, options.skip_cache)
-    print(f'Vector sync finished: {len(packages) - len(failed)}/{len(packages)} modules', flush=True)
-    if failed:
-        raise SystemExit(f'Failed modules: {", ".join(failed)}')
+    for package in options.module:
+        sync(modules[package], options.build_tools, options.publish)
 
 
 if __name__ == '__main__':
