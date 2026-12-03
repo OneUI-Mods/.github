@@ -2,13 +2,22 @@ name: Mirror a Vector module release
 
 on:
   workflow_call:
+  workflow_dispatch:
+    inputs:
+      module:
+        description: Module package ID to verify
+        required: true
+        default: net.ryuya_dev.speakersoundtools
+        type: string
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   sync:
     if: github.repository_owner == 'Xposed-Modules-Repo'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 7
     steps:
@@ -28,3 +37,31 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 distribution/vector/sync.py --module "${GITHUB_REPOSITORY##*/}" --publish
+
+  verify:
+    if: github.repository == 'OneUI-Mods/.github' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: distribution/vector
+      - name: Install Android build tools
+        run: |
+          if [ ! -x "$ANDROID_HOME/build-tools/36.1.0/apksigner" ]; then
+            sdkmanager 'build-tools;36.1.0'
+          fi
+      - name: Verify the source APK and the published copy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODULE: ${{ inputs.module }}
+        run: |
+          set -o pipefail
+          python3 distribution/vector/sync.py --module "$MODULE" | tee verified.txt
+          published=$(gh api "repos/Xposed-Modules-Repo/$MODULE/releases/latest" --jq '.assets[] | select(.name | endswith(".apk")) | .digest')
+          verified=$(awk 'NR == 1 { print $3 }' verified.txt)
+          test -n "$verified"
+          test "$published" = "$verified"
+          printf 'The source and the published APK match (%s).\n' "$verified"
