@@ -1,6 +1,6 @@
 [
   {
-    "package": "dev.ryuya.accessibilitykeeper",
+    "package": "net.ryuya_dev.accessibilitykeeper",
     "source": "OneUI-Mods/accessibility-keeper",
     "title": "Accessibility Keeper",
     "certificates": [
@@ -8,7 +8,7 @@
     ]
   },
   {
-    "package": "dev.ryuya.appbatterytools",
+    "package": "net.ryuya_dev.appbatterytools",
     "source": "OneUI-Mods/app-battery-tools",
     "title": "App Battery Tools",
     "certificates": [
@@ -16,7 +16,7 @@
     ]
   },
   {
-    "package": "dev.ryuya.darkapps",
+    "package": "net.ryuya_dev.darkapps",
     "source": "Android-Mods-Tools/DarkAppTools",
     "title": "Dark App Tools",
     "certificates": [
@@ -24,7 +24,7 @@
     ]
   },
   {
-    "package": "dev.ryuya.galaxybar",
+    "package": "net.ryuya_dev.galaxybar",
     "source": "OneUI-Mods/galaxy-adaptive-statusbar",
     "title": "Galaxy Adaptive Bar",
     "certificates": [
@@ -32,7 +32,7 @@
     ]
   },
   {
-    "package": "dev.ryuya.galaxycamera",
+    "package": "net.ryuya_dev.galaxycamera",
     "source": "OneUI-Mods/GalaxyCameraTools",
     "title": "Galaxy Camera Tools",
     "certificates": [
@@ -40,7 +40,7 @@
     ]
   },
   {
-    "package": "dev.ryuya.galaxycapture",
+    "package": "net.ryuya_dev.galaxycapture",
     "source": "OneUI-Mods/GalaxyCaptureTools",
     "title": "Galaxy Capture Tools",
     "certificates": [
@@ -48,7 +48,7 @@
     ]
   },
   {
-    "package": "dev.ryuya.galaxydownmixervector",
+    "package": "net.ryuya_dev.galaxydownmixervector",
     "source": "OneUI-Mods/GalaxyDownmixer",
     "title": "Galaxy Downmixer",
     "certificates": [
@@ -56,7 +56,7 @@
     ]
   },
   {
-    "package": "dev.ryuya.galaxygamemonitor",
+    "package": "net.ryuya_dev.galaxygamemonitor",
     "source": "OneUI-Mods/GalaxyGameMonitor",
     "title": "Galaxy Game Monitor",
     "certificates": [
@@ -64,7 +64,7 @@
     ]
   },
   {
-    "package": "dev.ryuya.galaxyglass",
+    "package": "net.ryuya_dev.galaxyglass",
     "source": "OneUI-Mods/GalaxyGlassTools",
     "title": "Galaxy Glass Tools",
     "certificates": [
@@ -72,7 +72,7 @@
     ]
   },
   {
-    "package": "dev.ryuya.galaxyreload",
+    "package": "net.ryuya_dev.galaxyreload",
     "source": "OneUI-Mods/galaxy-reload",
     "title": "Galaxy Reload",
     "certificates": [
@@ -80,7 +80,7 @@
     ]
   },
   {
-    "package": "dev.ryuya.galaxyservicepanel",
+    "package": "net.ryuya_dev.galaxyservicepanel",
     "source": "OneUI-Mods/galaxy-service-panel",
     "title": "Galaxy Service Panel",
     "certificates": [
@@ -88,7 +88,7 @@
     ]
   },
   {
-    "package": "dev.ryuya.galaxysettingstools",
+    "package": "net.ryuya_dev.galaxysettingstools",
     "source": "OneUI-Mods/GalaxySettingsTools",
     "title": "Galaxy Settings Tools",
     "certificates": [
@@ -96,7 +96,7 @@
     ]
   },
   {
-    "package": "dev.ryuya.homepodbridge",
+    "package": "net.ryuya_dev.homepodbridge",
     "source": "OneUI-Mods/HomePodBridge",
     "title": "HomePod Bridge",
     "certificates": [
@@ -104,7 +104,7 @@
     ]
   },
   {
-    "package": "dev.ryuya.installoptimization",
+    "package": "net.ryuya_dev.installoptimization",
     "source": "OneUI-Mods/DexPilot",
     "title": "DexPilot",
     "certificates": [
@@ -112,7 +112,7 @@
     ]
   },
   {
-    "package": "dev.ryuya.legacygametools",
+    "package": "net.ryuya_dev.legacygametools",
     "source": "Android-Mods-Tools/legacy-game-tools",
     "title": "Legacy Game Tools",
     "certificates": [
@@ -120,7 +120,7 @@
     ]
   },
   {
-    "package": "dev.ryuya.oneuihometweaks",
+    "package": "net.ryuya_dev.oneuihometweaks",
     "source": "OneUI-Mods/OneUIHomeTweaks",
     "title": "One UI Home Tweaks",
     "certificates": [
@@ -128,7 +128,7 @@
     ]
   },
   {
-    "package": "dev.ryuya.packageinstallercompat",
+    "package": "net.ryuya_dev.packageinstallercompat",
     "source": "Android-Mods-Tools/package-installer-compat",
     "title": "Package Installer Compatibility",
     "certificates": [
@@ -136,7 +136,7 @@
     ]
   },
   {
-    "package": "dev.ryuya.simejiclean",
+    "package": "net.ryuya_dev.simejiclean",
     "source": "OneUI-Mods/simeji-clean",
     "title": "Simeji Clean",
     "certificates": [
@@ -145,7 +145,7 @@
     "previousPackage": "net.ryuya_dev.simejiclean"
   },
   {
-    "package": "dev.ryuya.sleepstore",
+    "package": "net.ryuya_dev.sleepstore",
     "source": "OneUI-Mods/SleepStore",
     "title": "SleepStore",
     "certificates": [
@@ -153,11 +153,27 @@
     ]
   },
   {
-    "package": "dev.ryuya.vectorbroadcastguard",
+    "package": "net.ryuya_dev.vectorbroadcastguard",
     "source": "OneUI-Mods/VectorBroadcastGuard",
     "title": "Vector Broadcast Guard",
     "certificates": [
       "c4792c19a908798ad2652752b1b59a300454b7655de223db9edb025cd4051cd9"
+    ]
+  },
+  {
+    "package": "net.ryuya_dev.profiletools",
+    "source": "Android-Mods-Tools/ProfileTools",
+    "title": "Profile Tools",
+    "certificates": [
+      "b7677fe96887f0e63033f85a310a2000da3c92103cab14c8f8c95f19d3358d5c"
+    ]
+  },
+  {
+    "package": "net.ryuya_dev.speakersoundtools",
+    "source": "Android-Mods-Tools/SpeakerSoundTools",
+    "title": "Speaker Sound Tools",
+    "certificates": [
+      "9b6df41776b814bfc9cfac7d0fbc35b485ddadfe52580856afec7ba3e94778ee"
     ]
   }
 ]
