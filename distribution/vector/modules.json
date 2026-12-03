@@ -128,6 +128,14 @@
     ]
   },
   {
+    "package": "dev.ryuya.packageinstallercompat",
+    "source": "Android-Mods-Tools/package-installer-compat",
+    "title": "Package Installer Compatibility",
+    "certificates": [
+      "2e055d8ff93ef42bb8719e230044aa97aaa1c0cd28214ed148f4d48b142962ed"
+    ]
+  },
+  {
     "package": "dev.ryuya.simejiclean",
     "source": "OneUI-Mods/simeji-clean",
     "title": "Simeji Clean",
