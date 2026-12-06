@@ -49,6 +49,7 @@ Samsung Galaxy / One UI向けの、非公式のカスタマイズアプリ・モ
 | [Galaxy DIAG](https://github.com/OneUI-Mods/galaxy-diag) | モデムの測定・診断用接続を準備 |
 | [Galaxy Service Panel](https://github.com/OneUI-Mods/galaxy-service-panel) | Samsung Service Modeの表示を整理 |
 | [Galaxy Memory Diet](https://github.com/OneUI-Mods/galaxy-memory-diet) | 機能削減なしでZRAM圧縮・VM・THP・常時トレースを管理するKernelSUモジュールと管理アプリ |
+| [Galaxy Game Diet](https://github.com/OneUI-Mods/galaxy-game-diet) | ゲーム起動中だけCPU熱枠集中・スタッター防止VM/I/O・安全メモリ確保を自動適用するKernelSUモジュールと管理アプリ |
 | [Galaxy Update Guard](https://github.com/OneUI-Mods/galaxy-update-guard) | GalaxyのOSアップデートを停止・復元 |
 | [Galaxy Reload](https://github.com/OneUI-Mods/galaxy-reload) | SystemUIの再読み込み |
 | [SleepStore](https://github.com/OneUI-Mods/SleepStore) | ディープスリープ中のアプリのストア更新表示を支援 |

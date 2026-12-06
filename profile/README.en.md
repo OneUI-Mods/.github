@@ -49,6 +49,7 @@ To install an app individually, check its README for requirements and setup inst
 | [Galaxy DIAG](https://github.com/OneUI-Mods/galaxy-diag) | Prepare modem measurement and diagnostic connectivity |
 | [Galaxy Service Panel](https://github.com/OneUI-Mods/galaxy-service-panel) | Organize Samsung Service Mode information |
 | [Galaxy Memory Diet](https://github.com/OneUI-Mods/galaxy-memory-diet) | KernelSU module and manager app for zero-feature-loss ZRAM, VM, THP, and tracing tuning |
+| [Galaxy Game Diet](https://github.com/OneUI-Mods/galaxy-game-diet) | KernelSU module and manager app for automatic zero-touch in-game CPU, VM/I/O, and RAM optimization |
 | [Galaxy Update Guard](https://github.com/OneUI-Mods/galaxy-update-guard) | Disable and restore Galaxy OS updates |
 | [Galaxy Reload](https://github.com/OneUI-Mods/galaxy-reload) | Reload SystemUI |
 | [SleepStore](https://github.com/OneUI-Mods/SleepStore) | Help stores show updates for deep-sleeping apps |
