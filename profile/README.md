@@ -1,8 +1,8 @@
 # OneUI Mods
 
-[日本語](https://github.com/OneUI-Mods/.github/blob/main/profile/README.md) · [English](https://github.com/OneUI-Mods/.github/blob/main/profile/README.en.md)
+日本語 · [English](https://github.com/OneUI-Mods/.github/blob/main/profile/README.en.md)
 
-Samsung Galaxy / One UI向けの、非公式のカスタマイズアプリ・モジュールを公開しています。ホーム、ステータスバー、カメラ、録画、接続、診断など、目的に合わせて必要なアプリを選べます。
+Samsung Galaxy / One UI を中心とした、非公式のカスタマイズアプリ・モジュールを公開しています。ホーム、ステータスバー、ガラス表示、カメラ、録画、音声・接続、パフォーマンス調整、診断など、目的に合わせて必要なアプリを選べます（一部のモジュールは Galaxy 以外の Android 端末にも対応しています）。
 
 [アプリをまとめて管理](https://github.com/OneUI-Mods/OneUIModsManager/releases/latest) · [F-Droidで入手](https://oneui-mods.github.io/fdroid/) · [全リポジトリ](https://github.com/orgs/OneUI-Mods/repositories)
 
@@ -19,50 +19,66 @@ Samsung Galaxy / One UI向けの、非公式のカスタマイズアプリ・モ
 | アプリ | できること |
 | --- | --- |
 | [Galaxy Adaptive Bar](https://github.com/OneUI-Mods/galaxy-adaptive-statusbar) | 背景に合わせたステータスバーの配色とアニメーション |
-| [One UI Home Tweaks](https://github.com/OneUI-Mods/OneUIHomeTweaks) | ホーム・アプリ履歴・クイックパネル・設定画面の調整 |
-| [Dark App Tools](https://github.com/OneUI-Mods/DarkAppTools) | セサミ・povoのダーク表示 |
+| [One UI Home Tweaks](https://github.com/OneUI-Mods/OneUIHomeTweaks) | ホームの文字色・アプリ履歴・ライブ壁紙連携・音量パネル・クイックパネルの調整 |
+| [Galaxy Glass Tools](https://github.com/OneUI-Mods/GalaxyGlassTools) | ホーム・通知・クイックパネル・システムアプリ・撮影UIのガラス表示 |
+| [Simeji Clean](https://github.com/OneUI-Mods/simeji-clean) | Simejiの特定の広告・おすすめパネルを非表示 |
 
 ## カメラ・キャプチャ
 
 | アプリ | できること |
 | --- | --- |
-| [Galaxy Camera Tools](https://github.com/OneUI-Mods/GalaxyCameraTools) | Samsung Camera・Camera Assistant・Expert RAWの機能拡張 |
+| [Galaxy Camera Tools](https://github.com/OneUI-Mods/GalaxyCameraTools) | Samsung Camera・Camera Assistant・Expert RAWの機能拡張と起動最適化 |
 | [Galaxy Capture Tools](https://github.com/OneUI-Mods/GalaxyCaptureTools) | 画面録画・スクリーンショットの機能拡張 |
 | [Galaxy Shutter Mute Manager](https://github.com/OneUI-Mods/galaxy-shutter-mute-manager) | シャッター音の設定を管理 |
 | [Galaxy Shutter Mute](https://github.com/OneUI-Mods/galaxy-shutter-mute) | カメラのシャッター音を調整 |
 
-## 接続・共有
+## 接続・音声・共有
 
 | アプリ | できること |
 | --- | --- |
-| [Tail ADB](https://github.com/OneUI-Mods/tail-adb) | Tailscale経由のADB接続 |
+| [HomePod Bridge](https://github.com/OneUI-Mods/HomePodBridge) | Android 15〜17端末（Galaxy・AOSP系）のメディア出力からHomePod / HomePod miniへAirPlay 2で低遅延〜超低遅延音声転送 |
+| [Galaxy Downmixer](https://github.com/OneUI-Mods/GalaxyDownmixer) | Apple MusicのDolby Atmos（7.1.4ch / 12ch PCM）をステレオへダウンミックス |
+| [OneDrive Gallery Bridge](https://github.com/OneUI-Mods/OneDriveGalleryBridge) | Samsung ギャラリーでOneDriveの写真・動画アルバムをストリーミング表示 |
 | [Secure Folder Bridge](https://github.com/OneUI-Mods/secure-folder-bridge) | 通常側・仕事用のファイルマネージャーからSecure Folderを読み書き |
-| [HomePod Bridge](https://github.com/OneUI-Mods/HomePodBridge) | Galaxyのメディア出力からHomePod / HomePod miniへ音声を転送 |
 | [SIM Pilot](https://github.com/OneUI-Mods/sim-pilot) | デュアルSIMの通信回線切り替えを支援 |
 
-## 端末・診断
+## 端末・パフォーマンス・診断
 
 | アプリ | できること |
 | --- | --- |
+| [Galaxy Settings Tools](https://github.com/OneUI-Mods/GalaxySettingsTools) | 設定アプリの高速化、アプリ別の音声再生管理、切替軽量化、アニメーション倍率の0.01刻み調整 |
 | [Galaxy Charge Monitor](https://github.com/OneUI-Mods/GalaxyChargeMonitor) | 充電状態・温度制限・充電設定を読み取り専用で監視 |
-| [Galaxy Game Monitor](https://github.com/OneUI-Mods/GalaxyGameMonitor) | ゲームブースターでCPU・GPU負荷を最大クロック基準の表示に切り替え |
-| [Galaxy DIAG](https://github.com/OneUI-Mods/galaxy-diag) | モデムの測定・診断用接続を準備 |
-| [Galaxy Service Panel](https://github.com/OneUI-Mods/galaxy-service-panel) | Samsung Service Modeの表示を整理 |
+| [Galaxy Game Monitor](https://github.com/OneUI-Mods/GalaxyGameMonitor) | ゲームブースターのCPU・GPU負荷・メモリ表示と、GOSのGPUクロック上限・GMU目標FPSの設定 |
 | [Galaxy Memory Diet](https://github.com/OneUI-Mods/galaxy-memory-diet) | 機能削減なしでZRAM圧縮・VM・THP・常時トレースを管理するKernelSUモジュールと管理アプリ |
 | [Galaxy Game Diet](https://github.com/OneUI-Mods/galaxy-game-diet) | ゲーム起動中だけCPU熱枠集中・スタッター防止VM/I/O・安全メモリ確保を自動適用するKernelSUモジュールと管理アプリ |
+| [Galaxy DIAG](https://github.com/OneUI-Mods/galaxy-diag) | モデムの測定・診断用接続を準備 |
+| [Galaxy Service Panel](https://github.com/OneUI-Mods/galaxy-service-panel) | Samsung Service Modeの表示を整理 |
 | [Galaxy Update Guard](https://github.com/OneUI-Mods/galaxy-update-guard) | GalaxyのOSアップデートを停止・復元 |
 | [Galaxy Reload](https://github.com/OneUI-Mods/galaxy-reload) | SystemUIの再読み込み |
 | [SleepStore](https://github.com/OneUI-Mods/SleepStore) | ディープスリープ中のアプリのストア更新表示を支援 |
 
-## 省電力・互換性
+## 省電力・互換性・運用
 
 | アプリ | できること |
 | --- | --- |
 | [Accessibility Keeper](https://github.com/OneUI-Mods/accessibility-keeper) | 強制終了してもユーザー補助の許可を保つ |
 | [App Battery Tools](https://github.com/OneUI-Mods/app-battery-tools) | 対応アプリごとに不要な電池消費を抑制 |
 | [DexPilot](https://github.com/OneUI-Mods/DexPilot) | アプリのインストール時のDEX最適化、コンパイル状態、CPU上限を管理 |
-| [Legacy Game Tools](https://github.com/OneUI-Mods/legacy-game-tools) | 対応する古い体験版ゲームの起動互換性を改善 |
-| [Rain Compatibility Tools](https://github.com/OneUI-Mods/rain-compatibility-tools) | Rainの起動失敗の診断とリソース生成の限定的な補修 |
+| [Vector Broadcast Guard](https://github.com/OneUI-Mods/VectorBroadcastGuard) | 切断済みのVectorブロードキャスト受信登録の整理と差分インストール時のAPK同期 |
+
+## 姉妹プロジェクト（Android Mods Tools）
+
+Galaxy / One UI に限定されない汎用 Android 向けツールは、[Android Mods Tools](https://github.com/Android-Mods-Tools) で公開しています。[Android Mods Manager](https://github.com/Android-Mods-Tools/AndroidModsManager) からまとめて管理できます。
+
+| アプリ | できること |
+| --- | --- |
+| [Dark App Tools](https://github.com/Android-Mods-Tools/DarkAppTools) | セサミ・povo・UgreenConnectのダーク表示 |
+| [Tail ADB](https://github.com/Android-Mods-Tools/tail-adb) | Tailscale経由のADB接続 |
+| [Package Installer Compatibility](https://github.com/Android-Mods-Tools/package-installer-compat) | 純正インストーラーでの古いtarget SDK・ダウングレード等の互換性制御 |
+| [Legacy Game Tools](https://github.com/Android-Mods-Tools/legacy-game-tools) | 対応する古い体験版ゲームの起動互換性を改善 |
+| [Rain Compatibility Tools](https://github.com/Android-Mods-Tools/rain-compatibility-tools) | Rainの起動失敗の診断とリソース生成の限定的な補修 |
+| [Profile Tools](https://github.com/Android-Mods-Tools/ProfileTools) | Dhizuku環境でのAndroidプロファイル作成制御 |
+| [Speaker Sound Tools](https://github.com/Android-Mods-Tools/SpeakerSoundTools) | arrows端末向けのスピーカー専用Dolby制御 |
 
 ## 配布と対応環境
 
@@ -70,7 +86,7 @@ Samsung Galaxy / One UI向けの、非公式のカスタマイズアプリ・モ
 - **OneUI Mods Manager**：[公開カタログ](https://github.com/OneUI-Mods/OneUIModsManager/blob/main/catalog/apps.json)から一覧を取得し、各リポジトリのリリースを直接確認します。
 - **専用F-Droidリポジトリ**：[追加方法と掲載状況](https://oneui-mods.github.io/fdroid/)を確認できます。公式F-Droidへの掲載とは別の配布元です。
 
-新しいAPKのインストールには原則としてAndroid 17（API 37）以降が必要です。OneUI Mods Manager、Galaxy Shutter Mute本体・専用Manager、Galaxy Service Panel、SleepStore、Tail ADB、SIM Pilot、Simeji Cleanは従来の対応範囲です。対応端末やroot・Vector・Shizukuなどの導入条件は、各アプリのREADMEを確認してください。
+対応Androidバージョンはアプリごとに異なります。多くのアプリはAndroid 15（API 35）以降に対応しており、一部モジュールはAndroid 16またはAndroid 17（API 37）以降が必要です。また、Galaxy Shutter Mute・SIM Pilot・Simeji Clean・Galaxy Downmixerなどはより古いAndroidにも対応しています。対象OSごとの機能範囲や、root・Vector・KernelSU・Shizukuなどの導入条件は、各アプリのREADMEを確認してください。
 
 ## 不具合報告・開発
 
