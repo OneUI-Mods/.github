@@ -37,6 +37,7 @@ To install an app individually, check its README for requirements and setup inst
 | App | What it does |
 | --- | --- |
 | [HomePod Bridge](https://github.com/OneUI-Mods/HomePodBridge) | Stream audio from Android 15–17 devices (Galaxy and AOSP-based) to HomePod / HomePod mini over AirPlay 2 with low to ultra-low latency |
+| [Galaxy Codec Tools](https://github.com/OneUI-Mods/GalaxyCodecTools) | Unlock aptX HD, LHDC v5, and Opus A2DP codecs, Snapdragon ADSP offload, 8-codec Developer Options list, and A2DP Sink (SBC / AAC / Opus) on Snapdragon Galaxy |
 | [Galaxy Downmixer](https://github.com/OneUI-Mods/GalaxyDownmixer) | Downmix Apple Music Dolby Atmos (7.1.4ch / 12ch PCM) to stereo |
 | [OneDrive Gallery Bridge](https://github.com/OneUI-Mods/OneDriveGalleryBridge) | Stream OneDrive photo and video albums directly inside Samsung Gallery |
 | [Secure Folder Bridge](https://github.com/OneUI-Mods/secure-folder-bridge) | Read and write Secure Folder files through normal and work-profile file managers |

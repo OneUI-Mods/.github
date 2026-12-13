@@ -37,6 +37,7 @@ Samsung Galaxy / One UI を中心とした、非公式のカスタマイズア�
 | アプリ | できること |
 | --- | --- |
 | [HomePod Bridge](https://github.com/OneUI-Mods/HomePodBridge) | Android 15〜17端末（Galaxy・AOSP系）のメディア出力からHomePod / HomePod miniへAirPlay 2で低遅延〜超低遅延音声転送 |
+| [Galaxy Codec Tools](https://github.com/OneUI-Mods/GalaxyCodecTools) | Snapdragon搭載GalaxyでaptX HD・LHDC v5・Opus送信やADSPオフロード、A2DP受信（SBC・AAC・Opus）と開発者向け8コーデック一覧を解放 |
 | [Galaxy Downmixer](https://github.com/OneUI-Mods/GalaxyDownmixer) | Apple MusicのDolby Atmos（7.1.4ch / 12ch PCM）をステレオへダウンミックス |
 | [OneDrive Gallery Bridge](https://github.com/OneUI-Mods/OneDriveGalleryBridge) | Samsung ギャラリーでOneDriveの写真・動画アルバムをストリーミング表示 |
 | [Secure Folder Bridge](https://github.com/OneUI-Mods/secure-folder-bridge) | 通常側・仕事用のファイルマネージャーからSecure Folderを読み書き |
