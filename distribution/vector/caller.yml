@@ -1,17 +1,13 @@
-name: Sync Vector releases
+# 旧配布先との互換用。新規設置は不要です。既存の定期実行は削除できます。
+name: Vector sync migrated
 
-on:
-  schedule:
-    - cron: '17,47 * * * *'
-  workflow_dispatch:
-
-concurrency:
-  group: vector-release-sync
-  cancel-in-progress: false
+on: workflow_dispatch
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  sync:
-    uses: OneUI-Mods/.github/.github/workflows/vector-sync.yml@main
+  migrated:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo '::notice::同期は OneUI-Mods/.github へ移行しました。配布先のワークフローは削除できます。'

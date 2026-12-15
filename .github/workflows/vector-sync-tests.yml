@@ -1,0 +1,19 @@
+name: Vector sync tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: モジュール定義の形式と重複を検査
+        run: PYTHONPATH=distribution/vector python3 -c 'import sync; sync.load_catalog()'
+      - name: ユニットテスト
+        run: python3 -m unittest discover -s distribution/vector -v

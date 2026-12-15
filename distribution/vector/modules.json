@@ -54,6 +54,14 @@
     "previousPackage": "dev.ryuya.galaxycapture"
   },
   {
+    "package": "net.ryuya_dev.galaxycodectools",
+    "source": "OneUI-Mods/GalaxyCodecTools",
+    "title": "Galaxy Codec Tools",
+    "certificates": [
+      "41984c297db40edd4a71081a8274fdf8eb8af5d483b647a09659166ec9d0bd06"
+    ]
+  },
+  {
     "package": "net.ryuya_dev.galaxydownmixervector",
     "source": "OneUI-Mods/GalaxyDownmixer",
     "title": "Galaxy Downmixer",

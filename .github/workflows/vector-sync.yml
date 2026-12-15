@@ -1,67 +1,125 @@
-name: Mirror a Vector module release
+name: Vector central sync
 
 on:
-  workflow_call:
+  schedule:
+    - cron: '17,47 * * * *'
   workflow_dispatch:
     inputs:
+      mode:
+        description: 同期または読み取り専用チェック
+        type: choice
+        options: [sync, check-only]
+        default: sync
       module:
-        description: Module package ID to verify
-        required: true
-        default: net.ryuya_dev.speakersoundtools
+        description: パッケージ名（空なら全件）
         type: string
+        required: false
+      notify:
+        description: 読み取り専用の全件チェックでも追跡 Issue を更新する
+        type: boolean
+        default: false
+  workflow_call:
+
+concurrency:
+  group: vector-central-sync
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
-  sync:
-    if: github.repository_owner == 'Xposed-Modules-Repo'
-    permissions:
-      contents: write
+  legacy:
+    if: github.repository != 'OneUI-Mods/.github'
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 2
     steps:
-      - name: Check out the OneUI Mods distribution tools
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: echo '::notice::配布先からの呼び出しは廃止しました。OneUI-Mods/.github の中央同期を利用してください。'
+
+  sync:
+    if: github.repository == 'OneUI-Mods/.github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      issues: write
+    env:
+      MODE: ${{ inputs.mode || 'sync' }}
+      MODULE: ${{ inputs.module }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: OneUI-Mods/.github
-          ref: main
           persist-credentials: false
           sparse-checkout: distribution/vector
-      - name: Install Android build tools
-        run: |
-          if [ ! -x "$ANDROID_HOME/build-tools/36.1.0/apksigner" ]; then
-            sdkmanager 'build-tools;36.1.0'
-          fi
-      - name: Mirror signed release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 distribution/vector/sync.py --module "${GITHUB_REPOSITORY##*/}" --publish
 
-  verify:
-    if: github.repository == 'OneUI-Mods/.github' && github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    timeout-minutes: 7
-    steps:
-      - name: Check out this repository
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-          sparse-checkout: distribution/vector
-      - name: Install Android build tools
+      - name: Android ビルドツールを確認
         run: |
-          if [ ! -x "$ANDROID_HOME/build-tools/36.1.0/apksigner" ]; then
-            sdkmanager 'build-tools;36.1.0'
-          fi
-      - name: Verify the source APK and the published copy
+          for attempt in 1 2 3; do
+            if PYTHONPATH=distribution/vector python3 -c 'import sync; sync.build_tools()' 2>/dev/null; then
+              exit 0
+            fi
+            if sdkmanager 'build-tools;36.1.0'; then
+              PYTHONPATH=distribution/vector python3 -c 'import sync; sync.build_tools()' && exit 0
+            fi
+            sleep "$((attempt * 3))"
+          done
+          exit 1
+
+      - name: 同期と検証
+        if: ${{ !cancelled() }}
+        id: check
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-          MODULE: ${{ inputs.module }}
+          VECTOR_SYNC_TOKEN: ${{ env.MODE == 'sync' && secrets.VECTOR_SYNC_TOKEN || '' }}
+          VECTOR_TOKEN_MISSING: ${{ secrets.VECTOR_SYNC_TOKEN == '' }}
         run: |
-          set -o pipefail
-          python3 distribution/vector/sync.py --module "$MODULE" | tee verified.txt
-          published=$(gh api "repos/Xposed-Modules-Repo/$MODULE/releases/latest" --jq '.assets[] | select(.name | endswith(".apk")) | .digest')
-          verified=$(awk 'NR == 1 { print $3 }' verified.txt)
-          test -n "$verified"
-          test "$published" = "$verified"
-          printf 'The source and the published APK match (%s).\n' "$verified"
+          args=(--all)
+          if [[ -n "$MODULE" ]]; then args=(--module "$MODULE"); fi
+          if [[ "$MODE" == sync && -n "$VECTOR_SYNC_TOKEN" ]]; then
+            args+=(--publish --check-auth)
+          elif [[ "$VECTOR_TOKEN_MISSING" == true ]]; then
+            echo '::warning::VECTOR_SYNC_TOKEN が未設定です。読み取り専用で確認します。'
+            echo 'missing=true' >> "$GITHUB_OUTPUT"
+          fi
+          python3 distribution/vector/sync.py "${args[@]}" --check-index \
+            --json-report vector.json --markdown-summary vector.md
+
+      - name: Job Summary に結果を記録
+        if: always()
+        run: |
+          if [[ -s vector.md ]]; then
+            cat vector.md >> "$GITHUB_STEP_SUMMARY"
+            cat vector.md
+          else
+            echo '同期レポートを生成できませんでした。前のステップを確認してください。' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: 結果を保存
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: vector-report
+          path: |
+            vector.json
+            vector.md
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: 追跡 Issue を更新
+        if: always() && env.MODULE == '' && (env.MODE == 'sync' || inputs.notify)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 distribution/vector/notify.py vector.json
+
+      - name: 同期結果を判定
+        if: always()
+        env:
+          OUTCOME: ${{ steps.check.outcome }}
+          MISSING: ${{ steps.check.outputs.missing }}
+        run: |
+          if [[ "$OUTCOME" != success || ( "$MODE" == sync && "$MISSING" == true ) ]]; then
+            echo '::error::同期処理または公開用認証に問題があります。Job Summary を確認してください。'
+            exit 1
+          fi
