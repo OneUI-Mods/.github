@@ -49,7 +49,8 @@ def update(report):
         endpoint = f"{REPO}/issues/{issue['number']}"
         if not any(c['body'] == RESOLVED for c in pages(f'{endpoint}/comments')):
             github(f'{endpoint}/comments', 'POST', body=RESOLVED)
-        github(endpoint, 'PATCH', state='closed', state_reason='completed')
+        body = markdown(report)
+        github(endpoint, 'PATCH', body=body, state='closed', state_reason='completed')
 
 
 def main():

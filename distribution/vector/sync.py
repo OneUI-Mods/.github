@@ -326,14 +326,21 @@ def publish_release(repo, version, name, source, path, digest):
     collection = f'repos/{repo}/releases'
     body = f"{source['body'] or ''}\n\n[Original GitHub release]({source['html_url']})".lstrip()
     pre = source['prerelease']
+    created_id = None
 
     def resume():
+        nonlocal created_id
         # 書き込みの応答が途切れた場合も、一覧と個別の再取得からやり直す。
         mirror = mirror_for(releases(repo), version)
-        if mirror is None:
+        if mirror is None and created_id is None:
             mirror = github(collection, 'POST', tag_name=version, name=name, body=body,
                             draft=True, prerelease=pre)
-        endpoint = f"{collection}/{mirror['id']}"
+            created_id = mirror['id']
+        elif mirror is not None and created_id is not None and mirror['id'] != created_id:
+            raise Failure('release_conflict')
+        # 一覧への反映待ちでも、作成済みの下書きは ID で再取得する。
+        release_id = created_id if mirror is None else mirror['id']
+        endpoint = f'{collection}/{release_id}'
 
         def refresh():
             current = github(endpoint)
@@ -348,13 +355,20 @@ def publish_release(repo, version, name, source, path, digest):
                 github(f"{collection}/assets/{assets[0]['id']}", 'DELETE')
                 mirror = refresh()
             if mirror['draft'] and not apk_assets(mirror):
-                gh('release', 'upload', version, str(path), '--repo', repo)
+                try:
+                    gh('release', 'upload', version, str(path), '--repo', repo)
+                except Failure as error:
+                    if str(error) != 'http_404' or not refresh()['draft']:
+                        raise
+                    raise Failure('upload_not_ready', True) from None
             mirror = refresh()
             if not verified_asset(repo, mirror, path, digest):
                 raise Failure('upload_incomplete', True)
         if mirror['draft']:
             latest = mirror_for(releases(repo), version)
-            if not latest or latest['id'] != mirror['id']:
+            if latest is None:
+                raise Failure('release_not_listed', True)
+            if latest['id'] != mirror['id']:
                 raise Failure('release_conflict')
             mirror = refresh()
             if not verified_asset(repo, mirror, path, digest):

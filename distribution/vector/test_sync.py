@@ -243,6 +243,65 @@ class FileTests(unittest.TestCase):
                 self.assertEqual(writes.count('POST'), int(interrupted != 'DELETE'))
                 self.assertEqual(writes.count('DELETE'), int(interrupted == 'DELETE'))
 
+    def publish_with_delay(self, listings, upload_404=False):
+        draft = dict(release(draft=True), assets=[])
+        self.writes = []
+
+        def api(endpoint, method='GET', **kwargs):
+            if method != 'GET':
+                self.writes.append(method)
+            if method != 'POST':
+                self.assertEqual(endpoint, 'repos/r/releases/1')
+            if method == 'PATCH':
+                self.assertTrue(draft['draft'])
+                self.assertEqual(draft['assets'], [ASSET])
+                draft['draft'] = kwargs['draft']
+            return deepcopy(draft)
+
+        def upload(*args):
+            self.writes.append('upload')
+            if upload_404 and self.writes.count('upload') == 1:
+                raise sync.http_error(404, {})
+            draft['assets'].append(ASSET)
+
+        with (patch('sync.github', side_effect=api), patch('sync.gh', side_effect=upload),
+              patch('sync.releases', side_effect=listings)):
+            return sync.publish_release('r', '4-1.0', '1.0', release(), self.path, ASSET['digest'])
+
+    @patch('sync.time.sleep')
+    def test_release_listing_recovers(self, sleep):
+        result = self.publish_with_delay([[], [], [], [release(draft=True)]])
+        self.assertFalse(result['draft'])
+        self.assertEqual(self.writes, ['POST', 'upload', 'PATCH'])
+        sleep.assert_called_once()
+
+    @patch('sync.time.sleep')
+    def test_release_not_listed(self, sleep):
+        with self.assertRaisesRegex(sync.Failure, 'release_not_listed') as caught:
+            self.publish_with_delay(lambda repo: [])
+        self.assertTrue(caught.exception.transient)
+        self.assertEqual(self.writes, ['POST', 'upload'])
+        self.assertEqual(sleep.call_count, 3)
+
+    @patch('sync.time.sleep')
+    def test_release_id_conflict(self, sleep):
+        other = [dict(release(draft=True), id=2)]
+        for listings in ([[], other], [[], [], other]):
+            with self.subTest(listings=listings):
+                sleep.reset_mock()
+                with self.assertRaisesRegex(sync.Failure, 'release_conflict') as caught:
+                    self.publish_with_delay(listings)
+                self.assertFalse(caught.exception.transient)
+                self.assertEqual(self.writes, ['POST', 'upload'])
+                self.assertEqual(sleep.call_count, len(listings) - 2)
+
+    @patch('sync.time.sleep')
+    def test_upload_404_recovers(self, sleep):
+        result = self.publish_with_delay([[], [], [release(draft=True)]], upload_404=True)
+        self.assertFalse(result['draft'])
+        self.assertEqual(self.writes, ['POST', 'upload', 'upload', 'PATCH'])
+        sleep.assert_called_once()
+
     def test_report_isolation(self):
         def check(module, tools, publish, index, row):
             if module == MODULE:
@@ -288,11 +347,14 @@ class NotifyTests(unittest.TestCase):
             github.assert_called_with(f'{notify.REPO}/issues/7', 'PATCH', body='new')
 
     @patch('notify.github', return_value={'has_issues': True})
-    def test_resolve(self, github):
+    @patch('notify.markdown', return_value='resolved report')
+    def test_resolve(self, markdown, github):
         with patch('notify.pages', side_effect=[[self.issue], []]):
             notify.update(self.report)
             github.assert_any_call(f'{notify.REPO}/issues/7/comments', 'POST', body=notify.RESOLVED)
-            github.assert_called_with(f'{notify.REPO}/issues/7', 'PATCH', state='closed', state_reason='completed')
+            markdown.assert_called_once_with(self.report)
+            github.assert_called_with(f'{notify.REPO}/issues/7', 'PATCH', body='resolved report',
+                                      state='closed', state_reason='completed')
 
     @patch('notify.warning')
     @patch('notify.github', return_value={'has_issues': False})
