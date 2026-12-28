@@ -1,6 +1,6 @@
 # OneUI Mods
 
-[日本語](https://github.com/OneUI-Mods/.github/blob/main/profile/README.md) · English
+[日本語](https://github.com/OneUI-Mods/.github/blob/main/profile/README.md) · English · [한국어](https://github.com/OneUI-Mods/.github/blob/main/profile/README.ko.md) · [简体中文](https://github.com/OneUI-Mods/.github/blob/main/profile/README.zh-CN.md) · [繁體中文](https://github.com/OneUI-Mods/.github/blob/main/profile/README.zh-TW.md) · [Русский](https://github.com/OneUI-Mods/.github/blob/main/profile/README.ru.md) · [Português (Brasil)](https://github.com/OneUI-Mods/.github/blob/main/profile/README.pt-BR.md) · [Bahasa Indonesia](https://github.com/OneUI-Mods/.github/blob/main/profile/README.id.md) · [Türkçe](https://github.com/OneUI-Mods/.github/blob/main/profile/README.tr.md) · [Español](https://github.com/OneUI-Mods/.github/blob/main/profile/README.es.md)
 
 Unofficial customization apps and modules focused on Samsung Galaxy / One UI. Choose the apps you need for the home screen, status bar, glass effects, camera, capture, audio and connectivity, performance tuning, and diagnostics (several modules also work on non-Galaxy Android devices).
 
@@ -10,7 +10,9 @@ Unofficial customization apps and modules focused on Samsung Galaxy / One UI. Ch
 
 ## Getting started
 
-[OneUI Mods Manager](https://github.com/OneUI-Mods/OneUIModsManager) shows the app catalog, installation status, and each repository's GitHub Releases. It supports stable and prerelease channels, release notes, APK downloads, and updates. The manager itself does not require root or Vector.
+[OneUI Mods Manager](https://github.com/OneUI-Mods/OneUIModsManager) shows all 30 apps in the public catalog, their installation status, and each repository's GitHub Releases. It supports stable and prerelease channels, release notes, automatic `release-metadata.json` verification (signing certificate, SHA-256, `versionCode`), and single or batch APK updates. The manager itself does not require root or Vector.
+
+All UI apps support **10 locales** (English, 日本語, 한국어, 简体中文, 繁體中文, Русский, Português (Brasil), Bahasa Indonesia, Türkçe, and Español; Secure Folder Bridge additionally supports Deutsch and Français for **12 locales**), configurable via Android 13+ per-app language settings or in-app pickers where available.
 
 To install an app individually, check its README for requirements and setup instructions, then download its signed release APK from Releases.
 
@@ -37,7 +39,7 @@ To install an app individually, check its README for requirements and setup inst
 | App | What it does |
 | --- | --- |
 | [HomePod Bridge](https://github.com/OneUI-Mods/HomePodBridge) | Stream audio from Android 15–17 devices (Galaxy and AOSP-based) to HomePod / HomePod mini over AirPlay 2 with low to ultra-low latency |
-| [Galaxy Codec Tools](https://github.com/OneUI-Mods/GalaxyCodecTools) | Unlock aptX HD, LHDC v5, and Opus A2DP codecs, Snapdragon ADSP offload, 8-codec Developer Options list, and A2DP Sink (SBC / AAC / Opus) on Snapdragon Galaxy |
+| [Galaxy Codec Tools](https://github.com/OneUI-Mods/GalaxyCodecTools) | Expand Bluetooth audio on Snapdragon Galaxy: aptX HD, aptX Adaptive / Lossless (QHS), LHDC v5 (Android 17 fix & bitrate selector), Opus, SBC XQ (EDR 3M Dual Channel up to 618/648 kbps), Snapdragon ADSP offload, A2DP Sink (SBC / AAC / Opus), LE Audio / Auracast / HFP 32 kHz SWB, and VoIP high-quality audio controls |
 | [Galaxy Downmixer](https://github.com/OneUI-Mods/GalaxyDownmixer) | Downmix Apple Music Dolby Atmos (7.1.4ch / 12ch PCM) to stereo |
 | [OneDrive Gallery Bridge](https://github.com/OneUI-Mods/OneDriveGalleryBridge) | Stream OneDrive photo and video albums directly inside Samsung Gallery |
 | [Secure Folder Bridge](https://github.com/OneUI-Mods/secure-folder-bridge) | Read and write Secure Folder files through normal and work-profile file managers |
@@ -71,11 +73,13 @@ To install an app individually, check its README for requirements and setup inst
 
 General-purpose Android tools not limited to Galaxy / One UI are published under [Android Mods Tools](https://github.com/Android-Mods-Tools) and can be managed together through [Android Mods Manager](https://github.com/Android-Mods-Tools/AndroidModsManager).
 
+> **Migration notice:** **Package Installer Compatibility** (`package-installer-compat`) has moved from OneUI-Mods to [Android Mods Tools](https://github.com/Android-Mods-Tools/package-installer-compat). It remains listed in OneUI Mods Manager's catalog during the transition, but new installs and updates should follow Android Mods Tools / Android Mods Manager.
+
 | App | What it does |
 | --- | --- |
 | [Dark App Tools](https://github.com/Android-Mods-Tools/DarkAppTools) | Dark appearance for Sesame, povo, and UgreenConnect |
 | [Tail ADB](https://github.com/Android-Mods-Tools/tail-adb) | ADB connections over Tailscale |
-| [Package Installer Compatibility](https://github.com/Android-Mods-Tools/package-installer-compat) | Compatibility controls for older target SDKs, downgrades, and signature changes in the stock installer |
+| [Package Installer Compatibility](https://github.com/Android-Mods-Tools/package-installer-compat) | Compatibility controls for older target SDKs, downgrades, and signature changes in the stock installer (moved from OneUI-Mods) |
 | [Legacy Game Tools](https://github.com/Android-Mods-Tools/legacy-game-tools) | Improve startup compatibility for supported old game trials |
 | [Rain Compatibility Tools](https://github.com/Android-Mods-Tools/rain-compatibility-tools) | Diagnose Rain startup failures and retry missing activity resources |
 | [Profile Tools](https://github.com/Android-Mods-Tools/ProfileTools) | Android profile creation controls for Dhizuku devices |
@@ -83,11 +87,11 @@ General-purpose Android tools not limited to Galaxy / One UI are published under
 
 ## Distribution and requirements
 
-- **GitHub Releases:** each app publishes its release notes and signed release APKs.
-- **OneUI Mods Manager:** fetches the [public catalog](https://github.com/OneUI-Mods/OneUIModsManager/blob/main/catalog/apps.json) and checks each repository's releases directly.
+- **GitHub Releases:** each app publishes its release notes, `release-metadata.json`, and signed release APKs.
+- **OneUI Mods Manager:** fetches the [public catalog](https://github.com/OneUI-Mods/OneUIModsManager/blob/main/catalog/apps.json) (30 apps) and checks each repository's releases directly.
 - **Dedicated F-Droid repository:** see [setup instructions and available apps](https://oneui-mods.github.io/fdroid/). This distribution source is separate from inclusion in official F-Droid.
 
-Supported Android versions vary by app. Most apps support Android 15 (API 35) or later, while some modules require Android 16 or Android 17 (API 37) or later. Apps such as Galaxy Shutter Mute, SIM Pilot, Simeji Clean, and Galaxy Downmixer also support earlier Android versions. Check each app's README for per-version feature coverage, supported devices, and setup requirements such as root, Vector, KernelSU, or Shizuku.
+Supported Android versions vary by app. Most apps support Android 15 (API 35) or later, while some modules require Android 16 or Android 17 (API 37) or later. Apps such as Galaxy Codec Tools, Galaxy Shutter Mute, SIM Pilot, Simeji Clean, and Galaxy Downmixer also support earlier Android versions. Check each app's README for per-version feature coverage, supported devices, and setup requirements such as root, Vector, KernelSU, or Shizuku.
 
 ## Issues and development
 
